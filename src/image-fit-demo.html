@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>图片在 4:3 容器中的显示方式</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #1f2328;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --code-bg: #f3f4f6;
+    --accent: #2563eb;
+    --checker-a: #fafafa;
+    --checker-b: #eceff3;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 40px 24px 64px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  header { max-width: 1180px; margin: 0 auto 32px; }
+  h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: -.02em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+  .grid {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, .04);
+  }
+
+  .card h2 {
+    font-size: 15px;
+    margin: 0 0 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .card h2 small { color: var(--muted); font-weight: 400; font-size: 12px; }
+  .card .desc { margin: 0 0 12px; color: var(--muted); font-size: 12px; min-height: 32px; line-height: 1.5; }
+
+  /* 统一 4:3 容器：棋盘底方便看清留白区域 */
+  .stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background-color: var(--checker-a);
+    background-image:
+      linear-gradient(45deg, var(--checker-b) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--checker-b) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--checker-b) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--checker-b) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+  }
+
+  .stage img,
+  .stage .bg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* 1. 默认拉伸：不保持比例 */
+  .fit-fill { object-fit: fill; }
+
+  /* 2. 等比铺满：保持比例并裁掉溢出部分 */
+  .fit-cover { object-fit: cover; object-position: center; }
+
+  /* 3. 完整显示：保持比例，两侧留白 */
+  .fit-contain { object-fit: contain; object-position: center; }
+
+  /* 4. 原始尺寸：不缩放，超出部分裁切 */
+  .fit-none { object-fit: none; object-position: center; }
+
+  /* 5. 自适应缩小：在 contain 与 none 之间取较小者 */
+  .fit-scale-down { object-fit: scale-down; object-position: center; }
+
+  /* 6. 等比铺满 + 顶部对齐 */
+  .fit-top { object-fit: cover; object-position: center top; }
+
+  /* 7. 背景图写法 */
+  .bg-cover {
+    background-image: url("https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* 8. 模糊背景打底 + 完整主体 */
+  .blur-wrap { position: absolute; inset: 0; overflow: hidden; }
+  .blur-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: blur(18px) brightness(.9);
+    transform: scale(1.1);
+  }
+  .blur-fg { position: relative; width: 100%; height: 100%; object-fit: contain; }
+
+  pre {
+    margin: 12px 0 0;
+    padding: 10px 12px;
+    background: var(--code-bg);
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #374151;
+    overflow-x: auto;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    white-space: pre-wrap;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    color: var(--accent);
+    background: rgba(37, 99, 235, .09);
+    border-radius: 4px;
+    padding: 2px 6px;
+    margin-left: auto;
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>图片在 4:3 容器中的 8 种显示方式</h1>
+  <p>原图 350 × 350（正方形），容器固定比例 <code>aspect-ratio: 4 / 3</code>。棋盘格区域表示图片未覆盖的留白。</p>
+</header>
+
+<main class="grid">
+
+  <section class="card">
+    <h2>1. 拉伸填满 <span class="tag">object-fit: fill</span></h2>
+    <p class="desc">不保持原始比例，强行铺满容器，人物会被横向拉宽。</p>
+    <div class="stage">
+      <img class="fit-fill" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="拉伸填满" />
+    </div>
+    <pre>img { width: 100%; height: 100%;
+  object-fit: fill; }</pre>
+  </section>
+
+  <section class="card">
+    <h2>2. 等比铺满 <span class="tag">cover</span></h2>
+    <p class="desc">保持比例并填满容器，上下被裁切。最常用的封面方案。</p>
+    <div class="stage">
+      <img class="fit-cover" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="等比铺满" />
+    </div>
+    <pre>img { width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center; }</pre>
+  </section>
+
+  <section class="card">
+    <h2>3. 完整包含 <span class="tag">contain</span></h2>
+    <p class="desc">完整显示整张图，不裁切、不变形，左右自动留白。</p>
+    <div class="stage">
+      <img class="fit-contain" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="完整包含" />
+    </div>
+    <pre>img { width: 100%; height: 100%;
+  object-fit: contain;
+  object-position: center; }</pre>
+  </section>
+
+  <section class="card">
+    <h2>4. 原始尺寸 <span class="tag">none</span></h2>
+    <p class="desc">不缩放，按原始像素居中显示，超出部分裁切。</p>
+    <div class="stage">
+      <img class="fit-none" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="原始尺寸" />
+    </div>
+    <pre>img { width: 100%; height: 100%;
+  object-fit: none;
+  object-position: center; }</pre>
+  </section>
+
+  <section class="card">
+    <h2>5. 自适应缩小 <span class="tag">scale-down</span></h2>
+    <p class="desc">在 contain 与 none 之间自动取较小尺寸，小图不会被放大。</p>
+    <div class="stage">
+      <img class="fit-scale-down" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="自适应缩小" />
+    </div>
+    <pre>img { width: 100%; height: 100%;
+  object-fit: scale-down; }</pre>
+  </section>
+
+  <section class="card">
+    <h2>6. 顶部对齐裁切 <span class="tag">cover + top</span></h2>
+    <p class="desc">同样铺满，但保留顶部区域，适合主体偏上的图片。</p>
+    <div class="stage">
+      <img class="fit-top" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="顶部对齐" />
+    </div>
+    <pre>img { width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top; }</pre>
+  </section>
+
+  <section class="card">
+    <h2>7. 背景图铺满 <span class="tag">background-size</span></h2>
+    <p class="desc">用背景图代替 &lt;img&gt;，语义上更适合纯装饰性图片。</p>
+    <div class="stage bg-cover" role="img" aria-label="背景图铺满"></div>
+    <pre>.bg { background-image: url(...);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat; }</pre>
+  </section>
+
+  <section class="card">
+    <h2>8. 模糊背景 + 完整图 <span class="tag">常用技巧</span></h2>
+    <p class="desc">先用同图模糊层铺满，再叠加 contain 原图，留白处不再空洞。</p>
+    <div class="stage">
+      <div class="blur-wrap">
+        <img src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="" aria-hidden="true" />
+      </div>
+      <img class="blur-fg" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="模糊背景上的完整图" />
+    </div>
+    <pre>.bg { object-fit: cover; filter: blur(18px);
+      transform: scale(1.1); }
+.fg { object-fit: contain; }</pre>
+  </section>
+
+</main>
+
+</body>
+</html>

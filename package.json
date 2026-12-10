@@ -1,0 +1,8 @@
+{
+  "name": "img-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Image preview.",
+  "license": "MIT"
+}
