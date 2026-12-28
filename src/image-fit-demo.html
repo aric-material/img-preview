@@ -103,7 +103,7 @@
 
   /* 7. 背景图写法 */
   .bg-cover {
-    background-image: url("https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg");
+    background-image: url("assets/lego-7.jpg");
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -141,13 +141,35 @@
     margin-left: auto;
     font-weight: 500;
   }
+
+  .picker { display: flex; align-items: center; gap: 10px; margin-top: 16px; }
+  .picker-label { color: var(--muted); font-size: 12px; }
+  .swatch {
+    width: 44px; height: 44px; padding: 0;
+    border: 2px solid var(--line); border-radius: 8px;
+    overflow: hidden; cursor: pointer; background: var(--card);
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .swatch img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .swatch:hover { transform: translateY(-1px); }
+  .swatch.is-active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, .15);
+  }
 </style>
 </head>
 <body>
 
 <header>
   <h1>图片在 4:3 容器中的 8 种显示方式</h1>
-  <p>原图 350 × 350（正方形），容器固定比例 <code>aspect-ratio: 4 / 3</code>。棋盘格区域表示图片未覆盖的留白。</p>
+  <p>原图 350 × 350（正方形），容器固定比例 <code>aspect-ratio: 4 / 3</code>。棋盘格区域表示图片未覆盖的留白。点击下方缩略图可切换示例图。</p>
+  <div class="picker" aria-label="切换示例图">
+    <span class="picker-label">示例图</span>
+    <button type="button" class="swatch" data-src="assets/lego-1.jpg" aria-label="示例图 1"><img src="assets/lego-1.jpg" alt="" /></button>
+    <button type="button" class="swatch" data-src="assets/lego-3.jpg" aria-label="示例图 3"><img src="assets/lego-3.jpg" alt="" /></button>
+    <button type="button" class="swatch is-active" data-src="assets/lego-7.jpg" aria-label="示例图 7"><img src="assets/lego-7.jpg" alt="" /></button>
+    <button type="button" class="swatch" data-src="assets/lego-9.jpg" aria-label="示例图 9"><img src="assets/lego-9.jpg" alt="" /></button>
+  </div>
 </header>
 
 <main class="grid">
@@ -156,7 +178,7 @@
     <h2>1. 拉伸填满 <span class="tag">object-fit: fill</span></h2>
     <p class="desc">不保持原始比例，强行铺满容器，人物会被横向拉宽。</p>
     <div class="stage">
-      <img class="fit-fill" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="拉伸填满" />
+      <img class="fit-fill" src="assets/lego-7.jpg" data-demo-src alt="拉伸填满" />
     </div>
     <pre>img { width: 100%; height: 100%;
   object-fit: fill; }</pre>
@@ -166,7 +188,7 @@
     <h2>2. 等比铺满 <span class="tag">cover</span></h2>
     <p class="desc">保持比例并填满容器，上下被裁切。最常用的封面方案。</p>
     <div class="stage">
-      <img class="fit-cover" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="等比铺满" />
+      <img class="fit-cover" src="assets/lego-7.jpg" data-demo-src alt="等比铺满" />
     </div>
     <pre>img { width: 100%; height: 100%;
   object-fit: cover;
@@ -177,7 +199,7 @@
     <h2>3. 完整包含 <span class="tag">contain</span></h2>
     <p class="desc">完整显示整张图，不裁切、不变形，左右自动留白。</p>
     <div class="stage">
-      <img class="fit-contain" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="完整包含" />
+      <img class="fit-contain" src="assets/lego-7.jpg" data-demo-src alt="完整包含" />
     </div>
     <pre>img { width: 100%; height: 100%;
   object-fit: contain;
@@ -188,7 +210,7 @@
     <h2>4. 原始尺寸 <span class="tag">none</span></h2>
     <p class="desc">不缩放，按原始像素居中显示，超出部分裁切。</p>
     <div class="stage">
-      <img class="fit-none" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="原始尺寸" />
+      <img class="fit-none" src="assets/lego-7.jpg" data-demo-src alt="原始尺寸" />
     </div>
     <pre>img { width: 100%; height: 100%;
   object-fit: none;
@@ -199,7 +221,7 @@
     <h2>5. 自适应缩小 <span class="tag">scale-down</span></h2>
     <p class="desc">在 contain 与 none 之间自动取较小尺寸，小图不会被放大。</p>
     <div class="stage">
-      <img class="fit-scale-down" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="自适应缩小" />
+      <img class="fit-scale-down" src="assets/lego-7.jpg" data-demo-src alt="自适应缩小" />
     </div>
     <pre>img { width: 100%; height: 100%;
   object-fit: scale-down; }</pre>
@@ -209,7 +231,7 @@
     <h2>6. 顶部对齐裁切 <span class="tag">cover + top</span></h2>
     <p class="desc">同样铺满，但保留顶部区域，适合主体偏上的图片。</p>
     <div class="stage">
-      <img class="fit-top" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="顶部对齐" />
+      <img class="fit-top" src="assets/lego-7.jpg" data-demo-src alt="顶部对齐" />
     </div>
     <pre>img { width: 100%; height: 100%;
   object-fit: cover;
@@ -219,7 +241,7 @@
   <section class="card">
     <h2>7. 背景图铺满 <span class="tag">background-size</span></h2>
     <p class="desc">用背景图代替 &lt;img&gt;，语义上更适合纯装饰性图片。</p>
-    <div class="stage bg-cover" role="img" aria-label="背景图铺满"></div>
+    <div class="stage bg-cover" data-demo-src role="img" aria-label="背景图铺满"></div>
     <pre>.bg { background-image: url(...);
   background-size: cover;
   background-position: center;
@@ -231,9 +253,9 @@
     <p class="desc">先用同图模糊层铺满，再叠加 contain 原图，留白处不再空洞。</p>
     <div class="stage">
       <div class="blur-wrap">
-        <img src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="" aria-hidden="true" />
+        <img src="assets/lego-7.jpg" data-demo-src alt="" aria-hidden="true" />
       </div>
-      <img class="blur-fg" src="https://elp-asset.luca-ai-bio.com/user-upload/courseware/202612/09/e8f511b4-540d-42c9-822f-bc29fa65fe33.jpg" alt="模糊背景上的完整图" />
+      <img class="blur-fg" src="assets/lego-7.jpg" data-demo-src alt="模糊背景上的完整图" />
     </div>
     <pre>.bg { object-fit: cover; filter: blur(18px);
       transform: scale(1.1); }
@@ -241,6 +263,21 @@
   </section>
 
 </main>
+
+<script>
+  const targets = document.querySelectorAll('[data-demo-src]');
+  const swatches = document.querySelectorAll('.swatch');
+  swatches.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const url = btn.dataset.src;
+      targets.forEach((el) => {
+        if (el.tagName === 'IMG') el.src = url;
+        else el.style.backgroundImage = `url("${url}")`;
+      });
+      swatches.forEach((b) => b.classList.toggle('is-active', b === btn));
+    });
+  });
+</script>
 
 </body>
 </html>

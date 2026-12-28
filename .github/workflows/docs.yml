@@ -33,6 +33,7 @@ jobs:
           set -e
           test -f dist/index.html
           test -f dist/image-fit-demo.html
+          test -d dist/assets
           echo "build ok: $(find dist -type f | wc -l) files"
 
       - uses: actions/upload-pages-artifact@v3
